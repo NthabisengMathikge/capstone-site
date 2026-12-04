@@ -1,4 +1,5 @@
 
+
 // Contact form functionality
 const form = document.querySelector("#contactForm");
 
@@ -6,11 +7,29 @@ if (form) {
     form.addEventListener("submit", function(event) {
         event.preventDefault();
 
+        const name = document.querySelector("#name").value.trim();
+        const email = document.querySelector("#email").value.trim();
+        const message = document.querySelector("#message").value.trim();
+
         const formMessage = document.querySelector("#formMessage");
 
-        if (formMessage) {
-            formMessage.textContent = "Thank you! Your message has been received.";
+        if (name.length < 2) {
+            formMessage.textContent = "Please enter a valid name.";
+            return;
         }
+
+        if (!email.includes("@") || !email.includes(".")) {
+            formMessage.textContent = "Please enter a valid email address.";
+            return;
+        }
+
+        if (message.length < 10) {
+            formMessage.textContent = "Your message must be at least 10 characters.";
+            return;
+        }
+
+        formMessage.textContent =
+            "Thank you! Your message has been received.";
 
         form.reset();
     });
